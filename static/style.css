@@ -1,0 +1,201 @@
+/* ── ThyroApp Custom Styles ─────────────────────────────────────────────── */
+
+/* Colour palette */
+:root {
+  --primary:       #1a6f9f;
+  --primary-dark:  #145780;
+  --primary-light: #e8f4fb;
+  --success:       #198754;
+  --warning:       #f5a623;
+  --danger:        #dc3545;
+  --text-soft:     #6c757d;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+body {
+  background: #f0f4f8;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #212529;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────────────── */
+.bg-primary-custom {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+.logo-icon { font-size: 1.3rem; margin-right: 4px; }
+
+/* ── Hero Banner ───────────────────────────────────────────────────────── */
+.hero-banner {
+  background: linear-gradient(135deg, var(--primary), #2196f3);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.text-white-75 { color: rgba(255,255,255,.75); }
+
+/* ── Section Cards ─────────────────────────────────────────────────────── */
+.section-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.07);
+}
+.section-header {
+  background: var(--primary-light);
+  border-bottom: 1px solid #cde8f6;
+  border-radius: 12px 12px 0 0 !important;
+  font-weight: 600;
+  color: var(--primary-dark);
+  padding: .75rem 1.25rem;
+}
+.section-icon { margin-right: .4rem; }
+
+/* ── Checkbox Cards ────────────────────────────────────────────────────── */
+.check-card {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color .15s, background .15s;
+  cursor: pointer;
+}
+.check-card:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.check-card label { cursor: pointer; font-size: .92rem; }
+
+/* ── Primary Submit Button ─────────────────────────────────────────────── */
+.btn-primary-custom {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: .6rem 2rem;
+  transition: transform .1s, box-shadow .1s;
+}
+.btn-primary-custom:hover {
+  background: linear-gradient(135deg, #0e4060, var(--primary-dark));
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(26,111,159,.4);
+}
+
+/* ── Result Hero Card ──────────────────────────────────────────────────── */
+.result-hero-card {
+  border: none;
+  border-radius: 16px;
+}
+.result-normal { background: linear-gradient(135deg, #d4edda, #f0fff4); border-left: 5px solid var(--success); }
+.result-hypo   { background: linear-gradient(135deg, #fff3cd, #fffdf0); border-left: 5px solid var(--warning); }
+.result-hyper  { background: linear-gradient(135deg, #f8d7da, #fff5f5); border-left: 5px solid var(--danger);  }
+
+.result-icon { font-size: 3.5rem; }
+.result-badge {
+  font-size: 1.1rem;
+  padding: .45rem 1.4rem;
+  border-radius: 50px;
+  display: inline-block;
+}
+
+/* ── Confidence Bar ────────────────────────────────────────────────────── */
+.confidence-bar {
+  width: 240px;
+  height: 10px;
+  border-radius: 50px;
+  background: rgba(0,0,0,.1);
+  overflow: hidden;
+}
+.confidence-fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #43a047, #66bb6a);
+  transition: width .6s ease;
+}
+
+/* ── Probability Pills ─────────────────────────────────────────────────── */
+.prob-pill {
+  border: 2px solid #dee2e6;
+  border-radius: 50px;
+  padding: .4rem 1rem;
+  background: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+}
+.prob-pill-active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.prob-label { font-size: .78rem; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.prob-val   { font-size: 1.2rem; font-weight: 700; color: #212529; }
+
+/* ── Mini Bar in Table ─────────────────────────────────────────────────── */
+.mini-bar-wrap {
+  width: 80px;
+  height: 6px;
+  background: #e9ecef;
+  border-radius: 3px;
+  margin: 0 auto 2px;
+  overflow: hidden;
+}
+.mini-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* ── Responsive tweaks ─────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .hero-banner h1 { font-size: 1.4rem; }
+  .result-icon     { font-size: 2.5rem; }
+}
+
+/* ── SHAP Explanation Section ──────────────────────────────────────────── */
+.shap-summary-box {
+  background: #f8f9fa;
+  border-left: 4px solid var(--primary);
+}
+.shap-arrow-up   { color: #e53935; font-size: 1rem; margin-right: 4px; }
+.shap-arrow-down { color: #1e88e5; font-size: 1rem; margin-right: 4px; }
+
+/* Two-sided bar chart layout */
+.shap-chart      { padding: 0 .5rem; }
+.shap-row        { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.shap-label      { width: 200px; flex-shrink: 0; color: #444; font-weight: 500; }
+.shap-bar-area   { flex: 1; display: flex; align-items: center; position: relative; min-height: 22px; }
+
+.shap-bar-right {
+  height: 18px;
+  background: linear-gradient(90deg, #ef9a9a, #e53935);
+  border-radius: 0 4px 4px 0;
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
+  justify-content: flex-end;
+  min-width: 4px;
+  transition: width .4s ease;
+}
+.shap-bar-left {
+  height: 18px;
+  background: linear-gradient(90deg, #1e88e5, #90caf9);
+  border-radius: 4px 0 0 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+  justify-content: flex-start;
+  min-width: 4px;
+  margin-left: auto;
+  transition: width .4s ease;
+}
+.shap-bar-val    { color: #fff; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+
+.shap-dir-icon   { width: 90px; flex-shrink: 0; text-align: left; }
+.shap-badge-pos  { background: #fdecea; color: #c62828; border: 1px solid #ef9a9a; font-weight: 600; }
+.shap-badge-neg  { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; font-weight: 600; }
+
+.shap-dot        { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.shap-dot-pos    { background: #e53935; }
+.shap-dot-neg    { background: #1e88e5; }
+
+@media (max-width: 576px) {
+  .shap-label  { width: 110px; font-size: .78rem; }
+  .shap-dir-icon { display: none; }
+}
