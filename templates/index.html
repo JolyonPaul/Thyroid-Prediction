@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ThyroApp – Thyroid Disease Predictor</title>
+  <title>ThyroApp - Thyroid Condition Prediction</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
 
-<!-- ─── NAVBAR ─────────────────────────────────────────────────────────── -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
   <div class="container">
     <a class="navbar-brand fw-bold" href="/">
-      <span class="logo-icon">🩺</span> ThyroApp
+      <span class="logo-icon">ThyroApp</span>
     </a>
-    <span class="navbar-text text-white-50 small">AI-Powered Thyroid Disease Prediction</span>
+    <span class="navbar-text text-white-50 small">Binary thyroid condition prediction</span>
   </div>
 </nav>
 
-<!-- ─── HERO ─────────────────────────────────────────────────────────────── -->
 <div class="hero-banner py-4 mb-4">
   <div class="container text-center">
-    <h1 class="display-6 fw-bold text-white mb-1">Thyroid Condition Assessment</h1>
-    <p class="text-white-75 mb-0">Enter patient lab values and clinical history –
-      six ML models will classify the thyroid condition.</p>
+    <h1 class="display-6 fw-bold text-white mb-1">Thyroid Condition Prediction</h1>
+    <p class="text-white-75 mb-0">
+      Enter patient lab values and clinical history. The app will estimate whether the pattern looks
+      normal or suggests the presence of a thyroid condition.
+    </p>
   </div>
 </div>
 
@@ -39,18 +39,15 @@
 
   <form action="/predict" method="POST" novalidate>
 
-    <!-- ── SECTION 1 : Demographics ───────────────────────────────────── -->
     <div class="card section-card mb-4">
       <div class="card-header section-header">
-        <span class="section-icon">👤</span> Patient Demographics
+        <span class="section-icon">Patient Demographics</span>
       </div>
       <div class="card-body">
         <div class="row g-3">
-
           <div class="col-md-3">
             <label class="form-label fw-semibold" for="age">Age</label>
-            <input type="number" id="age" name="age" class="form-control"
-                   min="1" max="120" placeholder="e.g. 45" required />
+            <input type="number" id="age" name="age" class="form-control" min="1" max="120" placeholder="e.g. 45" required />
           </div>
 
           <div class="col-md-3">
@@ -71,126 +68,107 @@
               <option value="other" selected>other</option>
             </select>
           </div>
-
         </div>
       </div>
     </div>
 
-    <!-- ── SECTION 2 : Hormone Lab Values ────────────────────────────── -->
     <div class="card section-card mb-4">
       <div class="card-header section-header">
-        <span class="section-icon">🔬</span> Hormone Lab Values
-        <span class="badge bg-secondary ms-2 small fw-normal">leave blank / 0 if not measured</span>
+        <span class="section-icon">Hormone Lab Values</span>
+        <span class="badge bg-secondary ms-2 small fw-normal">leave blank if not measured</span>
       </div>
       <div class="card-body">
         <div class="row g-3">
-
           {% set labs = [
-            ('TSH',  'TSH',  'Thyroid-Stimulating Hormone (mIU/L)', '0.0 – 10.0',  'tsh_measured'),
-            ('T3',   'T3',   'Triiodothyronine (nmol/L)',            '0.0 – 10.0',  't3_measured'),
-            ('TT4',  'TT4',  'Total T4 (nmol/L)',                    '0 – 300',     'tt4_measured'),
-            ('T4U',  'T4U',  'T4 Uptake ratio',                      '0.0 – 3.0',   't4u_measured'),
-            ('FTI',  'FTI',  'Free T4 Index',                        '0 – 300',     'fti_measured'),
+            ('TSH',  'TSH',  'Thyroid-Stimulating Hormone (mIU/L)', '0.0 - 10.0',  'tsh_measured'),
+            ('T3',   'T3',   'Triiodothyronine (nmol/L)',            '0.0 - 10.0',  't3_measured'),
+            ('TT4',  'TT4',  'Total T4 (nmol/L)',                    '0 - 300',     'tt4_measured'),
+            ('T4U',  'T4U',  'T4 Uptake ratio',                      '0.0 - 3.0',   't4u_measured'),
+            ('FTI',  'FTI',  'Free T4 Index',                        '0 - 300',     'fti_measured'),
           ] %}
 
           {% for id, name, label, placeholder, measured_key in labs %}
           <div class="col-md-4">
             <label class="form-label fw-semibold" for="{{ id }}">{{ label }}</label>
             <div class="input-group">
-              <input type="number" step="any" id="{{ id }}" name="{{ name }}"
-                     class="form-control" placeholder="{{ placeholder }}" />
+              <input type="number" step="any" id="{{ id }}" name="{{ name }}" class="form-control" placeholder="{{ placeholder }}" />
               <div class="input-group-text" title="Was this test administered?">
-                <input class="form-check-input mt-0 me-1" type="checkbox"
-                       name="{{ measured_key }}" value="t" id="{{ measured_key }}" />
+                <input class="form-check-input mt-0 me-1" type="checkbox" name="{{ measured_key }}" value="t" id="{{ measured_key }}" />
                 <label class="form-check-label small text-muted" for="{{ measured_key }}">Measured</label>
               </div>
             </div>
           </div>
           {% endfor %}
-
         </div>
       </div>
     </div>
 
-    <!-- ── SECTION 3 : Thyroid Medications & Treatment ───────────────── -->
     <div class="card section-card mb-4">
       <div class="card-header section-header">
-        <span class="section-icon">💊</span> Medications &amp; Treatment History
+        <span class="section-icon">Medications and Treatment History</span>
       </div>
       <div class="card-body">
         <div class="row g-2">
-
           {% set med_fields = [
-            ('on_thyroxine',     'On Thyroxine'),
+            ('on_thyroxine', 'On Thyroxine'),
             ('query_on_thyroxine', 'Query on Thyroxine'),
             ('on_antithyroid_med', 'On Antithyroid Medication'),
-            ('i131_treatment',   'I131 Treatment'),
-            ('thyroid_surgery',  'Thyroid Surgery'),
-            ('lithium',          'Lithium'),
+            ('i131_treatment', 'I131 Treatment'),
+            ('thyroid_surgery', 'Thyroid Surgery'),
+            ('lithium', 'Lithium'),
           ] %}
 
           {% for name, label in med_fields %}
           <div class="col-6 col-md-4 col-lg-3">
             <div class="form-check check-card h-100 p-3">
-              <input class="form-check-input" type="checkbox"
-                     name="{{ name }}" value="t" id="{{ name }}" />
+              <input class="form-check-input" type="checkbox" name="{{ name }}" value="t" id="{{ name }}" />
               <label class="form-check-label user-select-none" for="{{ name }}">{{ label }}</label>
             </div>
           </div>
           {% endfor %}
-
         </div>
       </div>
     </div>
 
-    <!-- ── SECTION 4 : Clinical Symptoms / History ───────────────────── -->
     <div class="card section-card mb-4">
       <div class="card-header section-header">
-        <span class="section-icon">📋</span> Clinical Symptoms &amp; History
+        <span class="section-icon">Clinical Symptoms and History</span>
       </div>
       <div class="card-body">
         <div class="row g-2">
-
           {% set clin_fields = [
-            ('sick',             'Sick'),
-            ('pregnant',         'Pregnant'),
-            ('query_hypothyroid','Query Hypothyroid'),
-            ('query_hyperthyroid','Query Hyperthyroid'),
-            ('goitre',           'Goitre'),
-            ('tumor',            'Tumor'),
-            ('hypopituitary',    'Hypopituitary'),
-            ('psych',            'Psychological Symptoms'),
+            ('sick', 'Sick'),
+            ('pregnant', 'Pregnant'),
+            ('query_hypothyroid', 'Query Hypothyroid'),
+            ('query_hyperthyroid', 'Query Hyperthyroid'),
+            ('goitre', 'Goitre'),
+            ('tumor', 'Tumor'),
+            ('hypopituitary', 'Hypopituitary'),
+            ('psych', 'Psychological Symptoms'),
           ] %}
 
           {% for name, label in clin_fields %}
           <div class="col-6 col-md-4 col-lg-3">
             <div class="form-check check-card h-100 p-3">
-              <input class="form-check-input" type="checkbox"
-                     name="{{ name }}" value="t" id="{{ name }}" />
+              <input class="form-check-input" type="checkbox" name="{{ name }}" value="t" id="{{ name }}" />
               <label class="form-check-label user-select-none" for="{{ name }}">{{ label }}</label>
             </div>
           </div>
           {% endfor %}
-
         </div>
       </div>
     </div>
 
-    <!-- ── SUBMIT ─────────────────────────────────────────────────────── -->
     <div class="d-flex justify-content-center gap-3 mt-2">
-      <button type="reset" class="btn btn-outline-secondary px-4">
-        ↺ Reset Form
-      </button>
-      <button type="submit" class="btn btn-primary-custom px-5 fw-semibold">
-        🔍 Predict Thyroid Condition
-      </button>
+      <button type="reset" class="btn btn-outline-secondary px-4">Reset Form</button>
+      <button type="submit" class="btn btn-primary-custom px-5 fw-semibold">Predict Thyroid Condition</button>
     </div>
 
   </form>
 </div>
 
 <footer class="text-center text-muted small py-3 border-top">
-  ThyroApp · For research &amp; educational use only · Not a substitute for clinical diagnosis
+  ThyroApp - Binary thyroid condition prediction - Not a substitute for clinical diagnosis
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

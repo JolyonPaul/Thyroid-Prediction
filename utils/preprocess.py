@@ -19,6 +19,17 @@ FEATURE_COLUMNS = [
 REFERRAL_BASE = 'STMW'
 REFERRAL_DUMMIES = ['SVHC', 'SVHD', 'SVI', 'other']
 
+# Medians taken from the notebook preprocessing after numeric coercion/fillna.
+# Using the same defaults at inference keeps the Flask app aligned with training.
+NUMERIC_DEFAULTS = {
+    'age': 54.0,
+    'TSH': 1.4,
+    'T3': 2.0,
+    'TT4': 103.0,
+    'T4U': 0.98,
+    'FTI': 107.0,
+}
+
 # t/f checkbox field names as they appear in the HTML form (form_name → feature_suffix)
 TF_FIELD_MAP = {
     'on_thyroxine':            'on thyroxine_t',
@@ -54,10 +65,12 @@ def build_feature_vector(form):
 
     # --- Numeric hormone values ---
     for col in ('age', 'TSH', 'T3', 'TT4', 'T4U', 'FTI'):
+        default_value = NUMERIC_DEFAULTS[col]
         try:
-            row[col] = float(form.get(col, 0) or 0)
+            raw_value = form.get(col, '')
+            row[col] = float(raw_value) if raw_value not in (None, '') else default_value
         except ValueError:
-            row[col] = 0.0
+            row[col] = default_value
 
     # --- Sex dummy (F is dropped base; M → sex_M = 1) ---
     row['sex_M'] = 1 if form.get('sex') == 'M' else 0
